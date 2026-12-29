@@ -1,6 +1,10 @@
 {
- "version": "d4dd30f8c57b",
+ "version": "4741fd9af953",
  "neu": [
+  {
+   "datum": "2026-12-29",
+   "text": "Notenschlüssel angepasst: Die Note 5 beginnt jetzt bei 26 %."
+  },
   {
    "datum": "2026-12-29",
    "text": "Neuer Bereich Einstellungen: Gewichtung von Präsentation und Kolloquium, jederzeit bis zum ersten Urteil."
