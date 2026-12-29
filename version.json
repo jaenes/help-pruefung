@@ -1,6 +1,10 @@
 {
- "version": "98e0f6a47fce",
+ "version": "51ce5aa74915",
  "neu": [
+  {
+   "datum": "2026-12-29",
+   "text": "Prüflinge direkt aus dem Klassenteam in Teams übernehmen."
+  },
   {
    "datum": "2026-12-29",
    "text": "Dauer von Präsentation und Kolloquium in den Einstellungen änderbar."
