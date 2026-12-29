@@ -1,6 +1,10 @@
 {
- "version": "63e127ae17aa",
+ "version": "66f15e5da41b",
  "neu": [
+  {
+   "datum": "2026-12-29",
+   "text": "Lose und Losliste drucken sauber: 12 Lose je Seite, keine leeren Blätter."
+  },
   {
    "datum": "2026-12-29",
    "text": "Ein ganzer Durchgang lässt sich in den Einstellungen löschen. Die Themendatenbank bleibt."
