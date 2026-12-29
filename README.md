@@ -1,6 +1,6 @@
 # Prüfungstool HBF Wirtschaft
 
-Web-App für die praktische Prüfung: Durchgang, Themen, Prüflinge und Auslosung. **Im Aufbau:** Rollen, Ausarbeitung, Präsentation, Kolloquium, Urteil und Gesamtübersicht fehlen noch.
+Web-App für die praktische Prüfung: Durchgang, Themen, Prüflinge, Auslosung, Bearbeitungsphase, Rollen, Ausarbeitung, Fragen, Präsentation, Kolloquium, Urteil mit Prüfungsakte und Gesamtübersicht. **Fehlt noch:** Prüfpunkte im Tool ändern und die Änderung dokumentieren.
 
 - **Live:** https://jaenes.github.io/help-pruefung/
 - **Demo ohne Anmeldung:** https://jaenes.github.io/help-pruefung/?demo (erfundene Daten, nichts wird gespeichert)
