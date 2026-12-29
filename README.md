@@ -15,4 +15,8 @@ Zugriff auf die Daten hat nur, wer Mitglied der SharePoint-Seite der Prüfungen 
 
 ## Neue Version
 
-`index.html` ändern, committen und auf `main` pushen. GitHub Pages veröffentlicht nach ein bis zwei Minuten.
+1. `Pruefungstool.html` ändern (nicht `index.html`, die wird gebaut).
+2. In `neuigkeiten.json` oben eine Zeile ergänzen, verständlich für Kolleg:innen.
+3. `python3 bauen.py`, committen und auf `main` pushen. Nach ein bis zwei Minuten ist die Version online.
+
+Das offene Tool sieht beim Start, beim Zurückkehren in den Tab und alle 15 Minuten nach. Gibt es eine neue Version, erscheint unten rechts eine Karte mit den Neuerungen. „Jetzt aktualisieren“ speichert erst alle Eingaben und lädt dann neu.

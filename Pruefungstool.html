@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prüfungstool HBF Wirtschaft</title>
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17121a);--ink:light-dark(#1d1520,#f5eef3);--soft:light-dark(#fbeaf2,#2b1c28);--line:light-dark(#dccbd5,#4d3a48);--mute:light-dark(#66566a,#bdaab8);--brand:#c90f62;--acc:light-dark(#c90f62,#ff72ac);--ok:light-dark(#17683f,#74d6a2);--warn:light-dark(#9a4a00,#ffb56b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--brand);color:#fff;padding:18px max(4vw,16px) 0}
+header>div,main{max-width:1320px;margin:auto}
+h1{font-size:32px;line-height:1.05;font-weight:800;margin:0}
+header p{margin:6px 0 14px}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav a{color:#fff;text-decoration:none;font-weight:600;padding:11px 9px;border-radius:8px 8px 0 0}
+nav a[aria-current]{background:var(--bg);color:var(--ink)}
+main{padding:24px max(4vw,16px) 60px;max-width:1420px}
+h2{font-size:26px;line-height:1.1;font-weight:800;margin:0 0 6px}
+h3{font-size:18px;margin:0 0 8px;font-weight:800}
+p{margin:0 0 12px}.mute{color:var(--mute)}small{font-size:14px}
+button,select,input,textarea{font:inherit;color:inherit}
+button,select{min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:8px 14px;cursor:pointer;font-weight:600}
+button:hover{border-color:var(--acc)}
+button.go{background:var(--brand);border-color:var(--brand);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+textarea,input[type=text],input[type=date],input[type=time]{width:100%;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:10px 12px}
+textarea{min-height:130px;resize:vertical;display:block}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sp{justify-content:space-between}
+/* Liste */
+.p{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,2fr) 90px 170px;gap:16px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.p b{font-size:18px}.p button{width:100%}
+.tm select{width:100%}.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;font-size:13px}
+.steps span{border-top:6px solid var(--line);padding-top:4px;color:var(--mute);overflow-wrap:anywhere}
+.steps .d{border-color:var(--ok);color:var(--ink)}.steps .n{border-color:var(--acc);color:var(--ink);font-weight:600}
+.num{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+/* Kolloquium */
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 18px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.roles{display:grid;gap:18px;align-items:start}
+.roles.one{max-width:860px}
+.roles section{background:var(--soft);border-radius:14px;padding:18px}
+@media(min-width:660px){.roles.all{grid-template-columns:1fr 1fr}.roles.all #r-pr{grid-column:1/-1;order:-1}}
+@media(min-width:1150px){.roles.all{grid-template-columns:repeat(3,minmax(0,1fr))}.roles.all #r-pr{grid-column:auto;order:0}}
+.q{font-size:22px;line-height:1.25;font-weight:800;margin:8px 0 12px}
+.one .q{font-size:28px}
+.box{background:var(--bg);border-radius:10px;padding:12px 14px;margin-bottom:12px}
+.live{white-space:pre-wrap;overflow-wrap:anywhere;min-height:72px}
+.clock{font-size:64px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
+.clock.sm{font-size:22px}.clock.late{color:var(--warn)}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:10px 0 14px}.bar i{display:block;height:100%;background:var(--acc)}
+.pts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:8px 0}
+.pts button{padding:4px;font-size:20px;font-weight:800}
+.pts button[aria-pressed=true],.dots button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.dots button{width:44px;padding:0}.dots .ok{border:2px solid var(--ok)}
+.ql{list-style:none;margin:0 0 14px;padding:0}.ql li{display:flex;gap:10px;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.ql .now{font-weight:800}.ql span:last-child{white-space:nowrap;flex:none}
+.tag{font-size:14px;font-weight:600;color:var(--acc)}
+/* Auslosung */
+.th{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.fo{background:var(--soft);border-radius:14px;padding:18px;margin:4px 0 14px;display:grid;gap:12px}.fo label{font-weight:600;display:grid;gap:4px}.fo textarea{min-height:84px;font-weight:400}.fo input,.fo select{font-weight:400}
+.fo .ch{display:flex;align-items:center;gap:10px;min-height:44px}.ch input{width:22px;height:22px;accent-color:var(--brand)}
+@media(min-width:600px){.fo .zw{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
+.ein{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.ein label{font-weight:600;display:grid;gap:4px}.ein input{width:120px!important;font-size:22px;font-weight:800}
+.lo{display:grid;grid-template-columns:1fr 1fr;border:1px dashed #777;border-width:1px 0 0 1px}
+.lo div{border:1px dashed #777;border-width:0 1px 1px 0;padding:14px 16px;min-height:190px;display:flex;flex-direction:column;font-size:14px}
+.lo b{font-size:17px;line-height:1.2;margin:6px 0}.lo .nr{font-size:26px;font-weight:800;line-height:1}.lo .zu{margin-top:auto;font-weight:600}
+@media(max-width:600px){.lo div{padding:8px;font-size:13px}.lo b{font-size:14px}}
+.tm{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px 18px;margin-bottom:26px}.tm label{font-weight:600;display:grid;gap:4px;align-content:start}.tm input{font-weight:400;min-height:44px}.tm small{font-weight:400;color:var(--mute)}
+.fr{border-top:3px solid var(--ink);padding:12px 0 20px;display:grid;gap:10px}.fr label{font-weight:600;display:grid;gap:4px}.fr textarea{font-weight:400;min-height:76px}
+.a4.tb{font-size:14px}.a4.tb h5{font-size:15px;margin:14px 0 4px}.a4.tb p{margin:0 0 7px}.a4.tb ul{margin:0 0 7px;padding-left:18px}.a4.tb dl{margin-bottom:6px}.pre{white-space:pre-wrap}
+.th.z2{grid-template-columns:minmax(0,1fr) auto}input[type=file]{width:100%;min-height:44px;padding:8px 0;font-weight:400}
+.an{list-style:none;margin:0;padding:0}.an li{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding:6px 0;overflow-wrap:anywhere}
+.an button{flex:none}.tw{overflow-x:auto}.tw table{min-width:600px}.a4.ue th,.a4.ue td{padding:7px 6px;overflow-wrap:break-word}.a4.ue th{font-size:.9em}.zahl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}.zahl b{display:block;font-size:26px;line-height:1.1}
+/* Bewertung */
+.bew{display:grid;gap:28px;align-items:start}@media(min-width:1000px){.bew{grid-template-columns:minmax(0,1fr) 340px}.bew .side{position:sticky;top:16px}}
+.gh{display:flex;justify-content:space-between;gap:12px;border-top:3px solid var(--ink);padding-top:10px;margin-top:22px;font-weight:800;font-size:18px}
+.gh span:last-child{white-space:nowrap;flex:none}.gh:first-child{margin-top:0}
+.kr{padding:12px 0;border-bottom:1px solid var(--line)}.kr textarea{min-height:52px;height:52px}
+.kr .pts{margin:6px 0 8px}
+@media(min-width:760px){.weit .kr{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:4px 20px;align-items:center}.weit .kr textarea{grid-column:1/-1}}
+.hin{margin:2px 0 8px;font-size:15px;line-height:1.4;color:var(--mute)}.weit .kr .hin{grid-column:1/-1;margin:0 0 6px}
+.rem{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+.steps button{all:unset;display:flex;align-items:flex-start;box-sizing:border-box;cursor:pointer;width:100%;min-height:44px;border-top:6px solid var(--line);padding-top:4px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}.steps button:focus-visible{outline:3px solid var(--acc)}
+.a4.krit{font-size:14px}.a4.krit th,.a4.krit td{padding:4px 7px}.a4.krit .g td{font-weight:800;background:#f1f1f1}
+/* Pruefpunkte */
+.kat{display:grid;gap:28px;align-items:start}@media(min-width:1050px){.kat{grid-template-columns:minmax(0,1fr) minmax(0,380px)}}
+.grp{border-top:3px solid var(--ink);padding:12px 0 20px}
+.gl,.kl{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:8px;align-items:center;margin-bottom:8px}
+.gl input{font-weight:800}.pz{display:flex;align-items:center;gap:6px}
+input[type=number]{width:72px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:8px;text-align:right}
+input:disabled{border-color:transparent;background:none;color:inherit;opacity:1;-webkit-text-fill-color:currentColor}
+.kl{padding-left:16px;margin-bottom:14px}.kh{grid-column:1/-1;min-height:64px;font-size:15px;color:var(--mute)}textarea:disabled{border-color:transparent;background:none;resize:none;opacity:1;-webkit-text-fill-color:currentColor}.side{background:var(--soft);border-radius:14px;padding:18px}
+.chg{margin:0 0 12px;padding-left:20px;overflow-wrap:anywhere}.bad{color:var(--warn);font-weight:600}
+.log{list-style:none;margin:0;padding:0}.log>li{border-top:1px solid var(--line);padding:12px 0}
+/* Ergebnis */
+.res{display:grid;gap:32px;align-items:start}
+@media(min-width:1050px){.res{grid-template-columns:minmax(0,400px) minmax(0,1fr)}}
+input[type=range]{width:100%;height:44px;accent-color:var(--brand);margin:0}
+.wb{display:flex;height:64px;border-radius:10px;overflow:hidden;color:#fff;font-weight:800;margin:14px 0 6px}
+.wb div{display:grid;place-items:center;overflow:hidden;font-size:15px}
+.wk{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;margin-bottom:12px}
+.wk i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px}
+.eff{width:100%;border-collapse:collapse;font-size:15px}.eff th,.eff td{text-align:left;padding:8px 6px 8px 0;border-bottom:1px solid var(--line)}
+.eff td:nth-child(n+2),.eff th:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
+.sheets{background:light-dark(#e9dde4,#0c090d);border-radius:14px;padding:clamp(8px,2.5vw,28px)}
+.a4{background:#fff;color:#111;max-width:794px;min-height:min(1123px,141vw);margin:0 auto 24px;padding:clamp(18px,5vw,56px);display:flex;flex-direction:column;font-size:15px;color-scheme:light;box-shadow:0 2px 10px #0003}
+.a4:last-child{margin-bottom:0}
+.a4 h4{font-size:clamp(20px,3vw,26px);line-height:1.15;margin:0 0 4px}
+.a4 .top{border-bottom:3px solid #111;padding-bottom:12px;margin-bottom:18px}
+.a4 dl{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:5px 12px;margin:0 0 20px}.a4 dt{color:#555}.a4 dd{margin:0;font-weight:600}
+.a4 table{width:100%;border-collapse:collapse;margin-bottom:18px}.a4 th,.a4 td{border:1px solid #999;padding:8px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.a4 th{background:#f1f1f1}.a4 .r{text-align:right;font-variant-numeric:tabular-nums}.a4 .sum td{font-weight:800;border-top:2px solid #111}
+.hand{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:16px;align-items:center;margin-bottom:12px}.hand i{height:70px;border:2px solid #111}
+.sig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:auto;padding-top:70px;font-size:13px}.sig div{border-top:1px solid #111;padding-top:5px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;border-top:1px solid #bbb;margin-top:24px;padding-top:8px;font-size:13px;color:#555}
+.a4.prot .foot{margin-top:auto}
+@media(max-width:1240px){.p{grid-template-columns:minmax(0,1fr) 80px 200px}.p .steps{grid-column:1/-1;grid-row:2}}@media(max-width:600px){.p{grid-template-columns:minmax(0,1fr) auto}.p>button{grid-column:1/-1}}
+@media(max-width:480px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.a4{font-size:13px}.a4 th,.a4 td{padding:5px}}
+@page{size:A4;margin:15mm 17mm}
+@media print{header,main>h2,.seg,.ctl,.noprint{display:none!important}main,.sheets,.res{padding:0;margin:0;display:block;max-width:none;background:none}.a4{box-shadow:none;margin:0;max-width:none;width:auto;min-height:264mm;padding:0;break-after:page;font-size:11pt}.a4:last-child{break-after:auto}.a4.krit{font-size:9pt}.a4.krit th,.a4.krit td{padding:2.5px 6px}.a4.krit .top,.a4.krit dl{margin-bottom:10px}.a4.krit table{margin-bottom:10px}.a4.krit p{margin-bottom:4px}.a4 tr{break-inside:avoid}.a4 .g{break-after:avoid}.a4.ue{display:block;font-size:9pt;line-height:1.35}.a4.ue small{font-size:8pt}.a4.ue td,.a4.ue th{padding:3px 6px}.tw{overflow:visible}.tw table{min-width:0}.a4.tb{font-size:9.5pt}.a4.tb .top{margin-bottom:10px}.a4.tb h5{margin-top:9px}.a4.tb table{margin-bottom:8px}.a4.tb td{padding:3px 7px}.a4.tb p{margin-bottom:5px}.a4.ll{font-size:10pt}.a4.ll td{padding:6px 8px}.lo div{height:50mm;min-height:0;break-inside:avoid}}
+
+header .row button{background:transparent;color:#fff;border-color:#fff8}header select{color:var(--ink)}#stat{min-height:24px}
+#info{max-width:1420px;margin:0 auto;padding:12px max(4vw,16px) 0}#info:empty{display:none}
+#upd{position:fixed;right:16px;bottom:16px;z-index:9;max-width:min(400px,calc(100vw - 32px));max-height:70vh;overflow:auto;background:var(--bg);color:var(--ink);border:2px solid #c90f62;border-radius:12px;padding:16px;box-shadow:0 8px 30px #0005}#upd:empty{display:none}#upd ul{margin:8px 0;padding-left:20px}#upd p{margin:6px 0 12px}
+@media print{#info,#upd{display:none}}
+</style></head><body>
+<header><div><div class="row sp"><h1>Prüfungstool HBF Wirtschaft</h1><div class="row" id="konto"></div></div><p id="stat" role="status"></p><nav id="nav" aria-label="Bereiche"></nav></div></header>
+<div id="info" role="alert"></div><main id="main"></main><div id="upd" role="status"></div>
+<script>
+{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const z=(x,n=1)=>x==null?'–':x.toLocaleString('de-DE',{minimumFractionDigits:n,maximumFractionDigits:n});
+const lsLesen=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)??'null')??d}catch{return d}},lsSchreiben=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+/* Anmeldung: gleicher Schlüssel, gleiche App-Registrierung und gleiche Rückkehrseite wie HeLP Desk und HeLP Manager */
+const GUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+// Anmeldebaustein (msal/) und Rückkehrseite (anmelden.html) von HeLP Desk; beim Bauen gesetzt, sonst die Adresse auf GitHub
+const LOKAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname),DESK=LOKAL?"/web-app/":"/help-editor/";
+const SCOPES = { sp: ['Sites.ReadWrite.All'], nutzer: ['User.ReadBasic.All'], ich: ['User.Read'] };
+const M = { cfg: lsLesen('help-m365', null), pca: null, laden: null, konto: null };
+const b64u = s => btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const unb64u = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)));
+function pruef(s) { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(36).toUpperCase().padStart(4, '0').slice(-4); }
+function schluesselLesen(text) {
+  const m = String(text || '').match(/HELP-T1-([A-Za-z0-9_-]+)-([0-9A-Z]{4})(?![A-Za-z0-9_-])/);
+  if (!m) throw new Error('Das ist kein HeLP-Schlüssel – er beginnt mit „HELP-T1-“.');
+  if (pruef(m[1]) !== m[2]) throw new Error('Der Schlüssel ist unvollständig oder enthält einen Tippfehler.');
+  let d; try { d = JSON.parse(unb64u(m[1])); } catch { throw new Error('Der Schlüssel lässt sich nicht lesen.'); }
+  if (!GUID_RE.test(d.c || '') || !GUID_RE.test(d.t || '')) throw new Error('Im Schlüssel fehlen gültige Kennungen.');
+  return { schule: String(d.s || 'Schule').slice(0, 120), client: d.c.toLowerCase(), tenant: d.t.toLowerCase(), schluessel: m[0] };
+}
+function skriptLaden(src) {
+  return new Promise((ok, fehler) => {
+    const s = document.createElement('script'); s.src = src; s.onload = ok;
+    s.onerror = () => { s.remove(); fehler(new Error('Der Anmeldebaustein konnte nicht geladen werden. Bist du online?')); };
+    document.head.appendChild(s);
+  });
+}
+function pcaHolen() {
+  if (!M.cfg) return Promise.reject(new Error('Kein Schlüssel der Schule eingetragen.'));
+  M.laden ??= (async () => {
+    if (!window.msal) await skriptLaden(new URL('msal/msal-browser.min.js', new URL(DESK, location.href)).href);
+    const pca = new msal.PublicClientApplication({
+      auth: { clientId: M.cfg.client, authority: 'https://login.microsoftonline.com/' + M.cfg.tenant, redirectUri: new URL('anmelden.html', new URL(DESK, location.href)).href },
+      cache: { cacheLocation: 'localStorage' },
+    });
+    await pca.initialize();
+    const antwort = await pca.handleRedirectPromise().catch(e => { console.warn('Anmeldung', e); return null; });
+    const konto = antwort?.account || pca.getActiveAccount() || pca.getAllAccounts().find(a => a.tenantId === M.cfg.tenant) || null;
+    if (konto) pca.setActiveAccount(konto);
+    M.konto = konto; M.pca = pca; return pca;
+  })().catch(e => { M.laden = null; throw e; });
+  return M.laden;
+}
+async function anmelden() {
+  const pca = await pcaHolen(), anfrage = { scopes: [...SCOPES.ich, ...SCOPES.sp], prompt: 'select_account' };
+  try { const r = await pca.loginPopup(anfrage); pca.setActiveAccount(r.account); M.konto = r.account; }
+  catch (e) {
+    if (e?.errorCode === 'user_cancelled') return;
+    if (/popup_window_error|empty_window_error/.test(e?.errorCode || '')) { await pca.loginRedirect(anfrage); return; }
+    throw e;
+  }
+}
+async function abmelden() {
+  const pca = M.pca || await pcaHolen().catch(() => null);
+  if (pca) { await pca.clearCache({ account: M.konto || undefined }).catch(e => console.warn(e)); pca.setActiveAccount(null); }
+  M.konto = null;
+}
+async function token(scopes, still = false) {
+  const pca = await pcaHolen(), account = pca.getActiveAccount();
+  if (!account) throw Object.assign(new Error('Bitte zuerst bei Microsoft 365 anmelden.'), { interaktion: true });
+  try { return (await pca.acquireTokenSilent({ scopes, account })).accessToken; }
+  catch (e) {
+    if (e instanceof msal.InteractionRequiredAuthError) {
+      if (still) throw Object.assign(new Error('Microsoft möchte, dass du dich kurz neu anmeldest.'), { interaktion: true });
+      return (await pca.acquireTokenPopup({ scopes, account })).accessToken;
+    }
+    throw e;
+  }
+}
+async function graph(pfad, opt = {}) {
+  const t = await token(opt.scopes || SCOPES.sp, opt.still);
+  const r = await fetch(/^https:/.test(pfad) ? pfad : 'https://graph.microsoft.com/v1.0' + pfad, {
+    method: opt.method || (opt.json ? 'POST' : 'GET'),
+    headers: { Authorization: 'Bearer ' + t, ...(opt.json ? { 'Content-Type': 'application/json' } : {}), ...opt.headers },
+    body: opt.json ? JSON.stringify(opt.json) : opt.body,
+  });
+  if (!r.ok) {
+    let msg = r.statusText; try { msg = (await r.json()).error?.message || msg; } catch { }
+    throw Object.assign(new Error(`Microsoft Graph (${r.status}): ${msg}`), { status: r.status });
+  }
+  return r.status === 204 ? null : (r.headers.get('content-type') || '').includes('json') ? r.json() : r;
+}
+async function graphAlle(pfad, opt) {
+  let r = await graph(pfad, opt), v = r.value || [];
+  while (r['@odata.nextLink']) { r = await graph(r['@odata.nextLink'], opt); v = v.concat(r.value || []); }
+  return v;
+}
+
+/* Daten: SharePoint-Listen PT4_… Alte Listen werden hier nirgends angesprochen. */
+const SITE='bbsiiklde.sharepoint.com:/sites/HBFWirtschaftPrfungen',BIB='PT4_Anhaenge';
+const LI={dg:'PT4_Durchgaenge',th:'PT4_Themendatenbank',pr:'PT4_Prueflinge',lo:'PT4_Lose',pf:'PT4_Pruefungen'};
+const FE={dg:'Title,Pruefungsjahr,Klasse,BearbeitungAb,AbgabeAusarbeitung,Blockarbeitstag1,Blockarbeitstag2,AbgabeUhrzeit,AbgabeOrt,AbgabePraesentation,Pruefungstag1,Pruefungstag2,Pruefungstag3,Pruefungstag4,AuslosungAbgeschlossen',
+th:'Title,Kurzbezeichnung,Lernfeld,Unternehmensbeschreibung,Aufgabenstellung,BetreuungLookupId,Papiermaterial,ThemaStatus,KlasseFrueher',pr:'Title,DurchgangLookupId,Zugelassen',lo:'Title,Losnummer,DurchgangLookupId,ThemaLookupId,PrueflingLookupId,GezogenAm',pf:'PrueflingLookupId'};
+const DEMO=new URLSearchParams(location.search).has('demo');
+const DB={dg:[],th:[],pr:[],lo:[],pf:[],nutzer:new Map(),dateien:new Map()};
+let site,listen={},drive='';
+const echt={
+async laden(){
+  site=(await graph('/sites/'+SITE+'?$select=id')).id;
+  const alle=await graphAlle(`/sites/${site}/lists?$select=id,displayName,webUrl,system&$top=200`);
+  for(const k in LI){const l=alle.find(l=>l.displayName==LI[k]);if(!l)throw new Error('Die Liste '+LI[k]+' fehlt.');listen[k]=l.id}
+  let nu=alle.find(l=>/\/_catalogs\/users\/?$/i.test(l.webUrl||''));if(!nu)nu=await graph(`/sites/${site}/lists/${encodeURIComponent('User Information List')}?$select=id`).catch(()=>null);
+  const d=(await graphAlle(`/sites/${site}/drives?$select=id,name`)).find(d=>d.name==BIB);drive=d?.id||'';
+  const n=nu?await graphAlle(`/sites/${site}/lists/${nu.id}/items?$top=999&$expand=fields($select=Title,EMail)`).catch(()=>[]):[];
+  DB.nutzer=new Map(n.filter(x=>x.fields?.EMail).map(x=>[String(x.id),x.fields.Title]));
+  await Promise.all(Object.keys(LI).map(k=>echt.liste(k)));
+},
+async liste(k){DB[k]=(await graphAlle(`/sites/${site}/lists/${listen[k]}/items?$top=999&$expand=fields($select=${FE[k]})`)).map(i=>({id:String(i.id),et:i['@odata.etag']||i.eTag,f:i.fields||{}}))},
+async neu(k,f){const i=await graph(`/sites/${site}/lists/${listen[k]}/items`,{json:{fields:f}});return String(i.id)},
+async setzen(k,id,f){await graph(`/sites/${site}/lists/${listen[k]}/items/${id}/fields`,{method:'PATCH',json:f})},
+async einzeln(k,id){return(await graph(`/sites/${site}/lists/${listen[k]}/items/${id}?$expand=fields($select=${FE[k]})`)).fields},
+async weg(k,id){await graph(`/sites/${site}/lists/${listen[k]}/items/${id}`,{method:'DELETE'})},
+async dateien(th){if(!drive)return[];try{return(await graphAlle(`/drives/${drive}/root:/${th}:/children?$select=id,name,size,webUrl`)).map(x=>({id:x.id,n:x.name,g:x.size,u:x.webUrl}))}catch(e){if(e.status==404)return[];throw e}},
+async hoch(th,f){if(!drive)throw new Error('Die Bibliothek '+BIB+' fehlt.');await graph(`/drives/${drive}/root:/${th}/${encodeURIComponent(f.name)}:/content?@microsoft.graph.conflictBehavior=fail`,{method:'PUT',body:f,headers:{'Content-Type':f.type||'application/octet-stream'}})},
+async dateiWeg(id){await graph(`/drives/${drive}/items/${id}`,{method:'DELETE'})}};
+/* Demo: gleiche Schnittstelle, nur im Arbeitsspeicher */
+const DM={dg:[],th:[],pr:[],lo:[],pf:[],nr:100,d:new Map()};
+const demo={
+async laden(){if(!DM.dg.length){DB.nutzer=new Map([['1','S. Brandt'],['2','T. Wagner'],['3','A. Neumann']]);const n=(k,f)=>{const id=String(++DM.nr);DM[k].push({id,f});return id};
+const d=n('dg',{Title:'HBFW 25b, 2026/27',Klasse:'HBFW 25b',Pruefungsjahr:'2026/27',BearbeitungAb:'2027-02-28T23:00:00Z',AbgabeAusarbeitung:'2027-03-11T23:00:00Z',Blockarbeitstag1:'2027-03-02T23:00:00Z',Blockarbeitstag2:'2027-03-09T23:00:00Z',AbgabeUhrzeit:'13:00',AbgabeOrt:'im Abteilungsleiterzimmer (Raum 317)',AbgabePraesentation:'2027-04-08T22:00:00Z',Pruefungstag1:'2027-04-11T22:00:00Z'});
+const T=[['Kundenkarte im Buchhandel','Lernfeld 5','1'],['Lagerhaltung im Baumarkt','Lernfeld 6','2'],['Auszubildende im Hotel','Lernfeld 7','3'],['Preiskalkulation Catering','Lernfeld 8','1']].map(x=>n('th',{Title:x[0],Kurzbezeichnung:x[0]+', Kurzfassung',Lernfeld:x[1],BetreuungLookupId:x[2],Unternehmensbeschreibung:'Ein regionaler Betrieb mit 24 Beschäftigten.',Aufgabenstellung:'Analysieren Sie die Ausgangslage und entwickeln Sie eine Lösung.',ThemaStatus:'Archiv',KlasseFrueher:'HBFW24b'}));
+T.slice(0,3).forEach((t,i)=>n('lo',{Title:'Los '+(41+i),Losnummer:41+i,DurchgangLookupId:d,ThemaLookupId:t}));['Amira Yildiz','Ben Schuster'].forEach(x=>n('pr',{Title:x,DurchgangLookupId:d,Zugelassen:true}));DM.d.set(T[0],[{id:'d1',n:'Umsatzzahlen.xlsx',g:48200,u:'#themen'}])}
+for(const k in LI)await demo.liste(k)},
+async liste(k){DB[k]=JSON.parse(JSON.stringify(DM[k]))},async neu(k,f){const id=String(++DM.nr);DM[k].push({id,f:{...f}});return id},async setzen(k,id,f){Object.assign(DM[k].find(x=>x.id==id).f,f)},async einzeln(k,id){return{...DM[k].find(x=>x.id==id).f}},async weg(k,id){DM[k]=DM[k].filter(x=>x.id!=id)},
+async dateien(t){return[...(DM.d.get(t)||[])]},async hoch(t,f){const l=DM.d.get(t)||[];if(l.some(x=>x.n==f.name))throw new Error('Eine Datei mit diesem Namen gibt es schon.');DM.d.set(t,[...l,{id:'d'+ ++DM.nr,n:f.name,g:f.size,u:'#themen'}])},async dateiWeg(id){for(const[t,l]of DM.d)DM.d.set(t,l.filter(x=>x.id!=id))}};
+const api=DEMO?demo:echt;
+
+/* Zustand der Oberfläche */
+const U={dg:lsLesen('pt4-dg',''),e:null,st:'druck',tb:'gez',db:false,q:'',neu:false};
+let L=null,KL='',JAHR='',view='themen',busy=0,bereit=false,lmsg='',pmsg='';
+const TMF={start:'BearbeitungAb',ende:'AbgabeAusarbeitung',block1:'Blockarbeitstag1',block2:'Blockarbeitstag2',pabg:'AbgabePraesentation',pk1:'Pruefungstag1',pk2:'Pruefungstag2',pk3:'Pruefungstag3',pk4:'Pruefungstag4',zeit:'AbgabeUhrzeit',ort:'AbgabeOrt'};
+const tagAus=x=>x?new Date(x).toLocaleDateString('sv-SE',{timeZone:'Europe/Berlin'}):'',tagRein=x=>x?x+'T12:00:00Z':null;
+const S={get los(){return L}},frei=()=>L.S.filter(n=>!L.T.some(t=>t.s==n));
+function aufbau(){const d=DB.dg.find(d=>d.id==U.dg)||DB.dg.at(-1);if(!d){L=null;KL=JAHR='';return}U.dg=d.id;lsSchreiben('pt4-dg',d.id);KL=d.f.Klasse||'';JAHR=d.f.Pruefungsjahr||'';
+const pr=DB.pr.filter(p=>p.f.DurchgangLookupId==d.id).sort((a,b)=>a.id-b.id),n=new Map(pr.map(p=>[p.id,p.f.Title])),TM={};for(const k in TMF)TM[k]=/zeit|ort/.test(k)?d.f[TMF[k]]||'':tagAus(d.f[TMF[k]]);
+const T=DB.lo.filter(l=>l.f.DurchgangLookupId==d.id).map(l=>{const t=DB.th.find(t=>t.id==l.f.ThemaLookupId)?.f||{};return{id:l.id,th:String(l.f.ThemaLookupId||''),nr:l.f.Losnummer,t:t.Title||'',k:t.Kurzbezeichnung||'',lf:t.Lernfeld||'',lkId:String(t.BetreuungLookupId||''),lk:DB.nutzer.get(String(t.BetreuungLookupId||''))||'noch offen',z:!!t.Papiermaterial,u:t.Unternehmensbeschreibung||'',a:t.Aufgabenstellung||'',f:DB.dateien.get(String(l.f.ThemaLookupId))||[],s:l.f.PrueflingLookupId?n.get(String(l.f.PrueflingLookupId))||'Unbekannt':null,um:l.f.GezogenAm?new Date(l.f.GezogenAm).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}):'',
+frueher:DB.lo.some(x=>x.id!=l.id&&x.f.ThemaLookupId==l.f.ThemaLookupId&&x.f.PrueflingLookupId)}}).sort((a,b)=>a.nr-b.nr);
+L={id:d.id,TM,T,pr,S:pr.map(p=>p.f.Title),tb:U.tb,zu:d.f.AuslosungAbgeschlossen?new Date(d.f.AuslosungAbgeschlossen).toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'}):''}}
+const fehlerText=e=>e?.status==403?'Kein Zugriff. Prüfe, ob du Mitglied der Seite „HBF Wirtschaft Prüfungen“ bist.':e?.status==409?'Eine Datei mit diesem Namen gibt es schon.':e?.message||String(e);
+const melde=t=>$('info').innerHTML=t?`<p class="bad" style="margin:0">${E(t)}</p>`:'';
+const stat=t=>$('stat').textContent=t;
+/* Jede Änderung: schreiben, betroffene Listen neu lesen, zeichnen */
+async function tun(fn,...neu){busy++;stat('Wird gespeichert …');melde('');let ok=true;try{await fn()}catch(e){ok=false;melde('Nicht gespeichert: '+fehlerText(e))}try{for(const k of neu)await api.liste(k)}catch(e){melde(fehlerText(e))}busy--;aufbau();draw();stat(ok?'Gespeichert':'');return ok}
+/* Texte: kurz nach dem Tippen speichern, ohne neu zu zeichnen */
+const offen=new Map();let uhrT;
+function merke(k,id,feld,wert){const s=k+':'+id;offen.set(s,{k,id,f:{...offen.get(s)?.f,[feld]:wert}});const r=DB[k].find(x=>x.id==id);if(r)r.f[feld]=wert;stat('Noch nicht gespeichert');clearTimeout(uhrT);uhrT=setTimeout(()=>leeren(),900)}
+let laeuft=null;
+function leeren(){clearTimeout(uhrT);return laeuft=(laeuft||Promise.resolve()).then(async()=>{for(const[s,o]of[...offen]){offen.delete(s);stat('Wird gespeichert …');try{await api.setzen(o.k,o.id,o.f);if(!offen.size)stat('Gespeichert')}catch(e){offen.set(s,{...o,f:{...o.f,...offen.get(s)?.f}});stat('');melde('Nicht gespeichert: '+fehlerText(e)+' Deine Eingabe bleibt stehen. Ändere ein Zeichen, um es noch einmal zu versuchen.');return false}}return true})}
+addEventListener('beforeunload',e=>{if(offen.size||busy)e.preventDefault()});
+async function dateienLaden(){const ids=[...new Set(L?.T.map(t=>t.th)||[])].filter(i=>i&&!DB.dateien.has(i));if(!ids.length)return;await Promise.all([0,1,2,3].map(async()=>{let i;while(i=ids.pop())try{DB.dateien.set(i,await api.dateien(i))}catch(e){melde('Anhänge konnten nicht geladen werden: '+fehlerText(e))}}));aufbau();if(!tippt())draw()}
+const tippt=()=>/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||'');
+
+const dt=x=>{const[y,m,d]=(x||'').split('-').map(Number);return y?new Date(y,m-1,d):null};
+const tag=x=>dt(x)?.toLocaleDateString('de-DE',{weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'})||'noch offen';
+const TF=[['Ausarbeitung',[['start','Bearbeitung ab'],['ende','Abgabe der Ausarbeitung'],['block1','1. Blockarbeitstag'],['block2','2. Blockarbeitstag']]],['Präsentation und Kolloquium',[['pabg','Abgabe der Präsentationen'],['pk1','1. Prüfungstag'],['pk2','2. Prüfungstag'],['pk3','3. Prüfungstag'],['pk4','4. Prüfungstag']]]];
+function tmWarn(T){const w=[],N=Object.fromEntries(TF.flatMap(x=>x[1]));for(const k of['start','ende','block1','block2','pabg','pk1'])if(!T[k])w.push(N[k]+' fehlt.');for(const k in N){const d=dt(T[k]);if(d&&[0,6].includes(d.getDay()))w.push(N[k]+' liegt am Wochenende.')}
+if(T.start&&T.ende){if(T.ende<T.start)w.push('Die Abgabe liegt vor dem Beginn der Bearbeitung.');else for(const k of['block1','block2'])if(T[k]&&(T[k]<T.start||T[k]>T.ende))w.push(N[k]+' liegt außerhalb der Bearbeitungszeit.')}
+if(T.ende&&T.pabg&&T.pabg<T.ende)w.push('Die Präsentationen wären vor der Ausarbeitung fällig.');for(const k of['pk1','pk2','pk3','pk4'])if(T[k]&&T.pabg&&T[k]<T.pabg)w.push(N[k]+' liegt vor der Abgabe der Präsentationen.');return w}
+const tmBox=T=>{const w=tmWarn(T);return w.length?w.map(x=>`<p class="bad">${E(x)}</p>`).join(''):'<p class="mute">Alle Termine passen zusammen.</p>'};
+function losDruck(L){const B=[];for(let i=0;i<L.T.length;i+=10)B.push(L.T.slice(i,i+10));return`<p class="mute ctl">Erst die Lose zum Ausschneiden, dahinter die Liste zum Eintragen der Namen.</p><div class="sheets">${B.map(b=>`<article class="a4"><div class="lo">${b.map(t=>`<div><span class="nr">Los ${t.nr}</span><b>${E(t.t)}</b><span>${E(t.lf)}, ${E(KL)}</span><span>Betreuung: ${E(t.lk)}</span>${t.z?'<span class="zu">Zusatzmaterial: bitte bei der Lehrkraft abholen</span>':''}</div>`).join('')}</div></article>`).join('')}<article class="a4 prot ll"><div class="top"><h4>Losliste ${E(KL)}</h4>Praktische Abschlussprüfung ${E(JAHR)}, Höhere Berufsfachschule Wirtschaft</div><table><thead><tr><th style="width:8%">Los</th><th>Thema</th><th style="width:17%">Betreuung</th><th style="width:30%">Name des Prüflings</th></tr></thead><tbody>${L.T.map(t=>`<tr><td><b>${t.nr}</b></td><td>${E(t.t)}<br>${E(t.lf)}</td><td>${E(t.lk)}</td><td>${E(t.s)}</td></tr>`).join('')}</tbody></table><div class="sig" style="grid-template-columns:1fr 1fr;margin-top:0;padding-top:50px"><div>Datum der Auslosung</div><div>Unterschrift Prüfungsvorsitz</div></div><div class="foot"><span>Losliste ${E(KL)}</span><span>${E(KL)}</span></div></article></div>`}
+function blatt(t,T,n,N){const pk=['pk1','pk2','pk3','pk4'].filter(k=>T[k]).map(k=>dt(T[k]).toLocaleDateString('de-DE',{weekday:'long',day:'2-digit',month:'2-digit'})),zt=T.zeit?', '+T.zeit+' Uhr':'';return`<article class="a4 prot tb"><div class="top"><h4>Praktische Abschlussprüfung ${E(JAHR)}</h4>Höhere Berufsfachschule Wirtschaft</div><dl><dt>Schüler/in</dt><dd>${E(t.s)||'________________________________'}</dd><dt>Thema</dt><dd>${E(t.t)}</dd><dt>Zuordnung</dt><dd>Los ${t.nr}, ${E(t.lf)}, betreut von ${E(t.lk)}</dd></dl><h5>Unternehmensbeschreibung</h5><p class="pre">${E(t.u)}</p><h5>Aufgabenstellung</h5><p class="pre">${E(t.a)}</p>${t.f.length?`<p><b>Anlagen:</b> ${t.f.map(f=>E(f.n)).join(', ')}</p>`:''}${t.z?'<p><b>Zu diesem Thema gibt es Zusatzmaterial bei der betreuenden Lehrkraft.</b></p>':''}<p>Erläutern Sie, wie Sie an die Aufgabe herangehen und wie Sie sie lösen. Berücksichtigen Sie: Problemanalyse und Planung, Rahmenbedingungen, Durchführung und Begründung der Vorgehensweise, kritische Reflexion der Ergebnisse. Nutzen Sie den Leitfaden in der aktuellen Fassung.</p><h5>Termine</h5><table><tbody><tr><td style="width:44%">Bearbeitungszeit</td><td><b>${tag(T.start)} bis ${tag(T.ende)}</b></td></tr><tr><td>Blockarbeitstage in der Schule, 08:00 bis 13:00 Uhr</td><td>${tag(T.block1)}<br>${tag(T.block2)}</td></tr><tr><td>Abgabe gedruckt, eine Ausfertigung, ${E(T.ort)}</td><td><b>${tag(T.ende)}${E(zt)}</b></td></tr><tr><td>Abgabe digital als PDF mit allen Dateien in MS Teams</td><td><b>${tag(T.ende)}${E(zt)}</b></td></tr><tr><td>Abgabe der Präsentation</td><td>${tag(T.pabg)}</td></tr><tr><td>Präsentation und Kolloquium, vorgesehene Tage</td><td>${pk.join(', ')||'noch offen'}</td></tr></tbody></table><p>Eine Verlängerung der Bearbeitungszeit ist nicht möglich. In der Ausfertigung erklären Sie, dass Sie die Praktische Prüfung selbstständig und ohne fremde Hilfe verfasst und keine anderen als die angegebenen Hilfsmittel verwendet haben. Alle wörtlichen und sinngemäßen Übernahmen aus anderen Quellen sind kenntlich zu machen.</p><p>Ich bestätige, die Themenstellung meiner Praktischen Prüfung und die Hinweise zur Anfertigung (Handreichung) erhalten zu haben.</p><div class="sig" style="grid-template-columns:1fr 2fr;padding-top:38px"><div>Datum</div><div>Unterschrift Schüler/in</div></div><div class="foot" style="margin-top:14px"><span>Themenblatt Los ${t.nr}</span><span>${E(KL)}</span></div></article>`}
+function losBlatt(L){const g=L.T.filter(t=>t.s),X=L.tb=='gez'?g:L.tb=='alle'?L.T:L.T.filter(t=>t.nr==L.tb),w=tmWarn(L.TM);return`<div class="row sp ctl" style="margin-bottom:14px"><p class="mute" style="margin:0">${X.length==1?'Ein Themenblatt':X.length+' Themenblätter'} im Ausdruck. Ohne gezogenen Namen bleibt die Namenszeile leer.</p><select id="tb" aria-label="Themenblätter auswählen"><option value="gez" ${L.tb=='gez'?'selected':''}>Alle gezogenen (${g.length})</option><option value="alle" ${L.tb=='alle'?'selected':''}>Alle Themen (${L.T.length})</option>${L.T.map(t=>`<option value="${t.nr}" ${L.tb==t.nr?'selected':''}>Los ${t.nr}${t.s?', '+E(t.s):''}</option>`).join('')}</select></div>${w.length?`<p class="bad ctl">Bitte erst die Termine prüfen: ${E(w[0])}</p>`:''}<div class="sheets">${X.map(t=>blatt(t,L.TM)).join('')||'<div class="a4"><p>Noch niemand hat gezogen. Wähle oben „Alle Themen“, um die Blätter ohne Namen zu drucken.</p></div>'}</div>`}
+const anz=L=>{const m=L.T.length-L.S.length;return`<p class="${m<0?'bad':'mute'}">für ${L.S.length} Prüflinge. ${m<0?`Es fehlen ${-m}.`:m?`${m} ${m==1?'bleibt':'bleiben'} übrig.`:'Es geht genau auf.'}</p>`};
+const kb=g=>g>=1e6?z(g/1e6)+' MB':Math.max(1,Math.round(g/1e3))+' KB';
+const lkWahl=(id,v,D='')=>`<select id="${id}" ${D}><option value="">Noch offen</option>${[...DB.nutzer].sort((a,b)=>a[1].localeCompare(b[1],'de')).map(([i,n])=>`<option value="${i}" ${i==v?'selected':''}>${E(n)}</option>`).join('')}</select>`;
+const nrGross=(t,n,u)=>`<b>${t}</b><div class="num" style="font-size:40px;margin:4px 0">${n}</div>${u||''}`;
+function durchgang(){const f=!L||U.neu;if(f)return`<h2>Neuer Durchgang</h2><p class="mute">Ein Durchgang ist eine Klasse in einem Prüfungsjahr.</p><form class="fo" id="dform" style="max-width:620px"><div class="zw"><label>Klasse<input type="text" id="dk" required placeholder="HBFW 25b"></label><label>Prüfungsjahr<input type="text" id="dj" required placeholder="2026/27"></label></div><div class="row"><button class="go">Durchgang anlegen</button>${L?'<button type="button" data-a="dneu">Abbrechen</button>':''}</div></form>`;
+const T=L.TM,D=L.zu?'disabled':'';return`<div class="row sp" style="margin-bottom:16px"><div><h2>${E(KL)}, ${E(JAHR)}</h2><span class="mute">Termine des Durchgangs</span></div><button data-a="dneu">Neuer Durchgang</button></div><div class="bew"><div>${TF.map(([h,f])=>`<h3>${h}</h3><div class="tm">${f.map(([k,n])=>`<label>${n}<input type="date" id="tm-${k}" value="${E(T[k])}" ${D}><small id="tt-${k}">${tag(T[k])}</small></label>`).join('')}</div>`).join('')}<h3>Abgabe in der Schule</h3><div class="tm"><label>Uhrzeit<input type="time" id="tm-zeit" value="${E(T.zeit)}" ${D}></label><label>Ort<input type="text" id="tm-ort" value="${E(T.ort)}" ${D}></label></div></div><div class="side"><b>Prüfung der Termine</b><div id="tmw" aria-live="polite" style="margin-top:8px">${tmBox(T)}</div><p class="mute" style="margin:0"><small>${L.zu?'Gesperrt, weil die Auslosung abgeschlossen ist.':'Diese Termine stehen auf jedem Themenblatt.'}</small></p></div></div>`}
+function dbListe(){const q=U.q.toLowerCase().trim(),da=new Set(L.T.map(t=>t.th)),X=DB.th.filter(t=>!da.has(t.id)&&(!q||[t.f.Title,t.f.Kurzbezeichnung,t.f.Lernfeld,t.f.KlasseFrueher,DB.nutzer.get(String(t.f.BetreuungLookupId))].join(' ').toLowerCase().includes(q)));return`<p class="mute">${X.length} ${X.length==1?'Thema':'Themen'}${X.length>40?', die ersten 40 werden gezeigt':''}</p>${X.slice(0,40).map(t=>`<div class="th z2"><div><b>${E(t.f.Title)}</b><br><small class="mute">${E([t.f.Lernfeld,DB.nutzer.get(String(t.f.BetreuungLookupId)),t.f.KlasseFrueher].filter(Boolean).join(', '))}</small><details><summary>Aufgabe lesen</summary><p class="pre">${E(t.f.Unternehmensbeschreibung)}</p><p class="pre">${E(t.f.Aufgabenstellung)}</p></details></div><button data-a="dbn" data-v="${t.id}">Übernehmen</button></div>`).join('')}`}
+function themen(){const zu=L.zu;return`<div class="row sp" style="margin-bottom:14px"><div><h2>Themen</h2><span class="mute">Prüfungsthemen für ${E(KL)}</span></div><div class="row"><button id="db" data-a="db" aria-expanded="${U.db}" ${zu?'disabled':''}>${U.db?'Themendatenbank schließen':'Aus der Themendatenbank'}</button><button class="go" data-a="ln" ${zu?'disabled':''}>Neues Thema anlegen</button></div></div>${U.db&&!zu?`<div class="fo"><label>Themendatenbank durchsuchen<input type="text" id="q" value="${E(U.q)}" placeholder="Stichwort, Lernfeld oder Lehrkraft" autocomplete="off"></label><div id="dbl">${dbListe()}</div></div>`:''}<div class="bew"><div>${L.T.map(t=>{const of=U.e==t.id,fest=zu||t.s||t.frueher,D=fest?'disabled':'';return`<div class="th"><span class="num">${t.nr}</span><div><b id="tt${t.id}">${E(t.t)||'Ohne Titel'}</b><br><small class="mute">${E(t.lf)||'Lernfeld offen'}, ${E(t.lk)}${t.f.length?', '+(t.f.length==1?'ein Anhang':t.f.length+' Anhänge'):''}${t.s?', gezogen von '+E(t.s):''}</small></div><button id="le${t.id}" data-a="le" data-v="${t.id}" aria-expanded="${of}">${of?'Schließen':fest?'Ansehen':'Bearbeiten'}</button></div>${of?`<div class="fo">${fest?`<p class="mute" style="margin:0">${t.frueher&&!t.s&&!zu?'Gesperrt, weil dieses Thema schon in einem früheren Durchgang geprüft wurde. Die alte Akte soll gleich bleiben.':'Gesperrt, weil das Thema gezogen oder die Auslosung abgeschlossen ist.'}</p>`:'<p class="mute" style="margin:0">Änderungen gelten auch in der Themendatenbank und werden automatisch gespeichert.</p>'}<label>Titel<input type="text" id="e-Title" maxlength="255" value="${E(t.t)}" ${D}></label><label>Kurzbezeichnung<textarea id="e-Kurzbezeichnung" ${D}>${E(t.k)}</textarea></label><div class="zw"><label>Lernfeld<select id="e-Lernfeld" ${D}><option value="">Noch offen</option>${[...new Set([...Array(12)].map((_,n)=>'Lernfeld '+(n+1)).concat(t.lf||[]))].map(n=>`<option ${t.lf==n?'selected':''}>${E(n)}</option>`).join('')}</select></label><label>Betreuende Lehrkraft${lkWahl('e-BetreuungLookupId',t.lkId,D)}</label></div><label>Unternehmensbeschreibung<textarea id="e-Unternehmensbeschreibung" ${D}>${E(t.u)}</textarea></label><label>Aufgabenstellung<textarea id="e-Aufgabenstellung" style="min-height:180px" ${D}>${E(t.a)}</textarea></label><div><b>Anhänge</b>${t.f.length?`<ul class="an">${t.f.map(f=>`<li><span><a href="${E(f.u)}" target="_blank" rel="noopener">${E(f.n)}</a> <small class="mute">${kb(f.g)}</small></span>${fest?'':`<button data-a="fx" data-v="${E(f.id)}" aria-label="${E(f.n)} entfernen">Entfernen</button>`}</li>`).join('')}</ul>`:fest?'<br><span class="mute">Keine</span>':''}${fest?'':'<input type="file" id="e-file" multiple aria-label="Anhänge auswählen">'}</div><label class="ch"><input type="checkbox" id="e-Papiermaterial" ${t.z?'checked':''} ${D}>Zusätzlich Material auf Papier bei der Lehrkraft</label><div class="row"><button class="go" data-a="le" data-v="${t.id}">${fest?'Schließen':'Fertig'}</button>${t.s||zu?'':`<button data-a="lx" data-v="${t.id}">Aus diesem Durchgang nehmen</button>`}</div></div>`:''}`}).join('')||'<p class="mute">Noch kein Thema in diesem Durchgang</p>'}</div><div class="side">${nrGross(E(KL),L.T.length+(L.T.length==1?' Thema':' Themen'),anz(L))}</div></div>`}
+function prueflinge(){const zu=L.zu;return`<h2>Prüflinge</h2><p class="mute">Zugelassene Prüflinge der ${E(KL)}</p><div class="bew"><div>${zu?'<p class="tag">Die Auslosung ist abgeschlossen, deshalb ist die Liste gesperrt.</p>':`<form class="fo" id="pform"><div class="ein"><label style="flex:1 1 220px">Vor- und Nachname<input type="text" id="pn" autocomplete="off" style="width:100%!important;font-size:16px;font-weight:400" aria-describedby="pmsg"></label><button class="go">Hinzufügen</button></div><div id="pmsg" class="bad" role="status">${E(pmsg)}</div></form>`}${L.pr.map(p=>{const n=p.f.Title,t=L.T.find(t=>t.s==n);return`<div class="th z2"><div><b>${E(n)}</b>${t?`<br><small class="mute">Los ${t.nr} gezogen</small>`:''}</div>${zu?'<span></span>':`<button data-a="pe" data-v="${p.id}" ${t?'disabled':''} aria-label="${E(n)} entfernen">Entfernen</button>`}</div>`}).join('')||'<p class="mute">Noch niemand eingetragen</p>'}</div><div class="side">${nrGross('Zugelassen',L.S.length)}${zu?'':'<label for="pl"><b>Klassenliste einfügen</b><br><small class="mute">Ein Name pro Zeile, zum Beispiel aus Excel kopiert</small></label><textarea id="pl" style="margin:6px 0 10px"></textarea><button data-a="pa">Alle übernehmen</button>'}</div></div>`}
+function ziehung(){const f=frei(),n=L.S.length-f.length;return`<div class="bew"><div>${L.zu?`<p class="tag">Abgeschlossen am ${E(L.zu)} Uhr.</p>`:f.length?`<form class="fo" id="lform"><div class="ein"><label>Prüfling<select id="lp">${f.map(x=>`<option>${E(x)}</option>`).join('')}</select></label><label>Losnummer<input type="text" inputmode="numeric" autocomplete="off" id="lnr" aria-describedby="lmsg"></label><button class="go">Eintragen</button></div><div id="lmsg" class="bad" role="status">${E(lmsg)}</div></form>`:''}${L.T.map(t=>`<div class="th"><span class="num">${t.nr}</span><div>${t.s?`<b>${E(t.s)}</b>${t.um?` <small class="mute">um ${E(t.um)}</small>`:''}<br>`:''}<span class="${t.s?'mute':''}">${E(t.t)}</span></div>${t.s&&!L.zu?`<button data-a="lz" data-v="${t.id}">Zurücknehmen</button>`:t.s?'<span></span>':'<span class="mute">frei</span>'}</div>`).join('')}</div><div class="side">${nrGross('Ziehung '+E(KL),n+' von '+L.S.length)}<div class="bar"><i style="width:${L.S.length?n/L.S.length*100:0}%"></i></div>${L.zu?'<button data-a="lw">Wieder öffnen</button>':`<p class="mute">${f.length?`${f.length==1?'Eine Person muss':f.length+' Prüflinge müssen'} noch ziehen.`:L.S.length?'Alle haben gezogen.':'Lege zuerst die Prüflinge an.'}</p><button class="go" data-a="la" ${f.length||!L.S.length?'disabled':''}>Auslosung abschließen</button>`}</div></div>`}
+function auslosung(){L.tb=U.tb;return`<h2>Auslosung der Themen</h2><div class="seg" role="group" aria-label="Schritt">${[['druck','Lose und Liste drucken'],['zieh','Ziehung eintragen'],['blatt','Themenblätter']].map(([k,t])=>`<button id="lt-${k}" data-a="lt" data-v="${k}" aria-pressed="${U.st==k}">${t}</button>`).join('')}</div>${U.st=='zieh'?'':'<div class="ctl" style="margin-bottom:12px"><button class="go" data-a="drucken">Drucken</button></div>'}${{druck:losDruck,zieh:ziehung,blatt:losBlatt}[U.st](L)}`}
+function anmeldung(){return M.cfg?`<div class="side" style="max-width:620px"><h2>Mit dem Schulkonto anmelden</h2><p>Das Prüfungstool nutzt dieselbe Anmeldung wie HeLP Desk. Du siehst nur, was du auch in SharePoint sehen darfst.</p><button class="go" data-a="login">Anmelden</button></div>`:`<div class="side" style="max-width:620px"><h2>Schlüssel der Schule</h2><p>In diesem Browser ist HeLP Desk noch nicht verbunden. Füge den HeLP-Schlüssel oder den Aktivierungslink ein.</p><form id="kform" style="display:grid;gap:10px"><input type="text" id="kk" aria-label="HeLP-Schlüssel" placeholder="HELP-T1-…"><div><button class="go">Verbinden</button></div></form></div>`}
+const NAV=[['durchgang','Durchgang',durchgang],['themen','Themen',themen],['prueflinge','Prüflinge',prueflinge],['auslosung','Auslosung',auslosung]];
+function draw(){const an=DEMO||M.konto;$('konto').innerHTML=an?`${DB.dg.length>1?`<select id="dgw" aria-label="Durchgang wählen">${DB.dg.map(d=>`<option value="${d.id}" ${d.id==U.dg?'selected':''}>${E(d.f.Title)}</option>`).join('')}</select>`:''}<button data-a="neuladen">Aktualisieren</button>${DEMO?'<span>Demo, nichts wird gespeichert</span>':`<span>${E(M.konto.name||M.konto.username)}</span><button data-a="logout">Abmelden</button>`}`:'';
+if(!an){$('nav').innerHTML='';$('main').innerHTML=anmeldung();return}if(!bereit)return;
+$('nav').innerHTML=(L?NAV:NAV.slice(0,1)).map(([h,t])=>`<a href="#${h}" ${h==(L?view:'durchgang')?'aria-current="page"':''}>${t}</a>`).join('');const f=document.activeElement?.id;$('main').innerHTML=(L?NAV.find(n=>n[0]==view):NAV[0])[2]();if(f)$(f)?.focus({preventScroll:true})}
+async function laden(){stat('Daten werden geladen …');melde('');try{await api.laden();bereit=true;DB.dateien.clear();aufbau();draw();stat('');dateienLaden()}catch(e){stat('');melde('Laden fehlgeschlagen: '+fehlerText(e));if(!bereit)$('main').innerHTML='<button data-a="neuladen">Erneut versuchen</button>'}}
+const los=id=>L.T.find(t=>t.id==id);
+const A={
+async login(){melde('');try{await anmelden();if(M.konto){draw();await laden()}}catch(e){melde('Anmeldung fehlgeschlagen: '+fehlerText(e))}},async logout(){await abmelden();bereit=false;draw()},
+async neuladen(){if(await leeren())await laden()},drucken(){print()},
+dneu(){U.neu=!U.neu;draw()},lt(v){U.st=v;lmsg='';draw()},async le(v){if(!await leeren())return;aufbau();U.e=U.e==v?null:v;draw()},db(){U.db=!U.db;draw();$('q')?.focus()},
+ln(){return tun(async()=>{const nr=naechste(),th=await api.neu('th',{Title:'Neues Thema',ThemaStatus:'Entwurf'});U.e=await api.neu('lo',{Title:'Los '+nr,Losnummer:nr,DurchgangLookupId:L.id,ThemaLookupId:th});DB.dateien.set(th,[])},'th','lo').then(()=>$('e-Title')?.select())},
+dbn(v){return tun(async()=>{const nr=naechste();await api.neu('lo',{Title:'Los '+nr,Losnummer:nr,DurchgangLookupId:L.id,ThemaLookupId:v})},'lo').then(dateienLaden)},
+lx(v){if(!confirm('Dieses Los entfernen? Das Thema bleibt in der Themendatenbank.'))return;return tun(async()=>{const f=await api.einzeln('lo',v);if(f.PrueflingLookupId)throw new Error('Das Los wurde gerade gezogen.');await api.weg('lo',v)},'lo')},
+fx(v){if(!confirm('Diesen Anhang entfernen? Er liegt danach im SharePoint-Papierkorb.'))return;const t=los(U.e);return tun(async()=>{await api.dateiWeg(v);DB.dateien.set(t.th,await api.dateien(t.th))})},
+pn(){const n=$('pn').value.trim().replace(/\s+/g,' ');pmsg=!n?'Bitte einen Namen eintragen.':L.S.includes(n)?n+' steht schon in der Liste.':'';if(pmsg){$('pmsg').textContent=pmsg;return}return tun(()=>api.neu('pr',{Title:n,DurchgangLookupId:L.id,Zugelassen:true}),'pr').then(ok=>{if(!ok)$('pn').value=n;$('pn').focus()})},
+pa(){const roh=$('pl').value,n=roh.split('\n').map(x=>x.trim().replace(/\s+/g,' ')).filter(Boolean),neu=[...new Set(n)].filter(x=>!L.S.includes(x)),d=n.length-neu.length;pmsg=!n.length?'Die eingefügte Liste ist leer.':d?(d==1?'Ein Name war':d+' Namen waren')+' doppelt und '+(d==1?'wurde':'wurden')+' übersprungen.':'';if(!neu.length){$('pmsg').textContent=pmsg;return}return tun(async()=>{for(const x of neu)await api.neu('pr',{Title:x,DurchgangLookupId:L.id,Zugelassen:true})},'pr').then(ok=>{if(!ok)$('pl').value=roh})},
+pe(v){const p=L.pr.find(p=>p.id==v);if(!confirm(p.f.Title+' aus der Liste entfernen?'))return;pmsg='';return tun(async()=>{await api.liste('lo');if(DB.lo.some(l=>l.f.PrueflingLookupId==v))throw new Error('Diese Person hat schon gezogen.');await api.weg('pr',v)},'pr','lo')},
+lo(){const v=$('lnr').value.trim(),n=$('lp').value,t=L.T.find(t=>String(t.nr)==v);lmsg=!v?'Bitte die Losnummer eintragen.':!t?'Los '+v+' gibt es nicht.':t.s?'Los '+v+' hat schon '+t.s+' gezogen.':'';if(lmsg){$('lmsg').textContent=lmsg;$('lnr').select();return}const p=L.pr.find(p=>p.f.Title==n);return tun(async()=>{await api.liste('lo');const x=DB.lo.find(l=>l.id==t.id);if(!x)throw new Error('Das Los gibt es nicht mehr.');if(x.f.PrueflingLookupId)throw new Error('Los '+v+' wurde gerade an einem anderen Gerät eingetragen.');if(DB.lo.some(l=>l.f.PrueflingLookupId==p.id))throw new Error(n+' hat schon gezogen.');await api.setzen('lo',t.id,{PrueflingLookupId:p.id,GezogenAm:new Date().toISOString()})},'lo').then(()=>$('lnr')?.focus())},
+lz(v){if(!confirm('Diese Ziehung zurücknehmen?'))return;return tun(()=>api.setzen('lo',v,{PrueflingLookupId:null,GezogenAm:null}),'lo')},
+la(){if(frei().length)return;return tun(async()=>{await api.liste('pf');for(const t of L.T.filter(t=>t.s)){const p=L.pr.find(p=>p.f.Title==t.s);if(!DB.pf.some(x=>x.f.PrueflingLookupId==p.id))await api.neu('pf',{Title:t.s,PrueflingLookupId:p.id,...(t.lkId?{FachprueferLookupId:t.lkId}:{}),Ergebnis:'offen'})}await api.setzen('dg',L.id,{AuslosungAbgeschlossen:new Date().toISOString()})},'pf','dg')},
+lw(){if(!confirm('Die Auslosung wieder öffnen? Danach lassen sich Ziehungen ändern.'))return;return tun(async()=>{await api.setzen('dg',L.id,{AuslosungAbgeschlossen:null})},'dg')}};
+const naechste=()=>Math.max(0,...L.T.map(t=>+t.nr||0))+1;
+document.body.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled||busy)return;A[b.dataset.a](b.dataset.v)});
+$('main').addEventListener('input',e=>{const i=e.target.id,v=e.target.value;if(i=='q'){U.q=v;$('dbl').innerHTML=dbListe()}const m=/^e-(Title|Kurzbezeichnung|Unternehmensbeschreibung|Aufgabenstellung)$/.exec(i);if(m){if(m[1]=='Title'){if(!v.trim())return;$('tt'+U.e).textContent=v}merke('th',los(U.e).th,m[1],v)}const o=i=='tm-ort';if(o){L.TM.ort=v;merke('dg',L.id,'AbgabeOrt',v)}});
+$('main').addEventListener('change',async e=>{const i=e.target.id,v=e.target.value,m=/^e-(Lernfeld|BetreuungLookupId|Papiermaterial)$/.exec(i);if(m)merke('th',los(U.e).th,m[1],m[1]=='Papiermaterial'?e.target.checked:v||null);const t=/^tm-(\w+)$/.exec(i);if(t&&t[1]!='ort'){L.TM[t[1]]=v;merke('dg',L.id,TMF[t[1]],t[1]=='zeit'?v||null:tagRein(v));const x=$('tt-'+t[1]);if(x)x.textContent=tag(v);$('tmw').innerHTML=tmBox(L.TM)}if(i=='tb'){U.tb=v;draw()}
+if(i=='e-file'){const f=[...e.target.files],th=los(U.e).th;await leeren();await tun(async()=>{try{for(const x of f)await api.hoch(th,x)}finally{DB.dateien.set(th,await api.dateien(th))}})}});
+document.body.addEventListener('change',async e=>{if(e.target.id=='dgw'){const v=e.target.value;if(!await leeren()){draw();return}U.dg=v;U.e=null;U.neu=false;aufbau();draw();dateienLaden()}});
+document.body.addEventListener('submit',e=>{e.preventDefault();if(busy)return;const i=e.target.id;if(i=='pform')A.pn();if(i=='lform')A.lo();
+if(i=='dform'){const k=$('dk').value.trim(),j=$('dj').value.trim(),t=k+', '+j;if(!k||!j)return;if(DB.dg.some(d=>d.f.Title==t)){melde('Diesen Durchgang gibt es schon.');return}tun(async()=>{U.dg=await api.neu('dg',{Title:t,Klasse:k,Pruefungsjahr:j,Fassung:'2026/27',AnteilPraesentation:25});U.neu=false},'dg')}
+if(i=='kform'){try{M.cfg=schluesselLesen($('kk').value);lsSchreiben('help-m365',M.cfg);melde('');start()}catch(x){melde(x.message)}}});
+/* Updates: version.json im Netz mit der eigenen Version vergleichen. Vor dem Neuladen wird alles gespeichert. */
+const meta=n=>document.querySelector(`meta[name="${n}"]`)?.content||'';
+let spaeter='',geprueft=0;
+async function updatePruefen(){if(!meta('version')||Date.now()-geprueft<60000)return;geprueft=Date.now();try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const n=await r.json();if(!n.version||n.version==meta('version')||n.version==spaeter)return;const l=(n.neu||[]).slice(0,Math.max(0,n.neu.length-(+meta('neuigkeiten')||0)));
+$('upd').dataset.v=n.version;$('upd').innerHTML=`<b>Neue Version vom Prüfungstool</b>${l.length?`<ul>${l.map(x=>`<li>${E(x.text)}</li>`).join('')}</ul>`:''}<p id="updt">Deine Daten in SharePoint bleiben erhalten.</p><div class="row"><button class="go" data-a="uja">Jetzt aktualisieren</button><button data-a="unein">Später</button></div>`}catch{}}
+A.unein=()=>{spaeter=$('upd').dataset.v;$('upd').innerHTML=''};
+A.uja=async()=>{if(!await leeren()){$('updt').textContent='Noch nicht aktualisiert, weil sich eine Eingabe nicht speichern ließ.';return}const f=['pn','pl','lnr','dk','dj'].map($).find(x=>x?.value.trim());if(f){$('updt').textContent='Du hast noch etwas eingetippt, das nicht übernommen ist. Trage es erst ein oder lösche es.';f.focus();return}location.reload()};
+setInterval(updatePruefen,15*60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)updatePruefen()});
+const route=()=>{const h=location.hash.slice(1);view=NAV.some(n=>n[0]==h)?h:'themen'};
+addEventListener('hashchange',async()=>{await leeren();route();aufbau();draw();scrollTo(0,0)});
+setInterval(async()=>{if(!bereit||busy||document.hidden||view!='auslosung'||U.st!='zieh'||$('lnr')?.value)return;try{const a=JSON.stringify(DB.lo);await api.liste('lo');if(JSON.stringify(DB.lo)!=a&&!busy){aufbau();draw()}}catch{}},8000);
+async function start(){const url=new URL(location.href),key=url.searchParams.get('teams');if(key){url.searchParams.delete('teams');history.replaceState(null,'',url.pathname+url.search+url.hash);try{M.cfg=schluesselLesen(key);lsSchreiben('help-m365',M.cfg)}catch(x){melde(x.message)}}
+route();updatePruefen();if(DEMO)return laden();if(M.cfg){try{await pcaHolen()}catch(e){melde(fehlerText(e))}}draw();if(M.konto)laden()}
+start();
+}
+
+</script></body></html>

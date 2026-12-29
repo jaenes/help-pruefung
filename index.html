@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Prüfungstool HBF Wirtschaft</title>
+<meta name="version" content="d2fdb4ab21af"><meta name="neuigkeiten" content="2">
 <meta name="robots" content="noindex">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#17121a);--ink:light-dark(#1d1520,#f5eef3);--soft:light-dark(#fbeaf2,#2b1c28);--line:light-dark(#dccbd5,#4d3a48);--mute:light-dark(#66566a,#bdaab8);--brand:#c90f62;--acc:light-dark(#c90f62,#ff72ac);--ok:light-dark(#17683f,#74d6a2);--warn:light-dark(#9a4a00,#ffb56b)}
@@ -123,10 +124,11 @@ input[type=range]{width:100%;height:44px;accent-color:var(--brand);margin:0}
 
 header .row button{background:transparent;color:#fff;border-color:#fff8}header select{color:var(--ink)}#stat{min-height:24px}
 #info{max-width:1420px;margin:0 auto;padding:12px max(4vw,16px) 0}#info:empty{display:none}
-@media print{#info{display:none}}
+#upd{position:fixed;right:16px;bottom:16px;z-index:9;max-width:min(400px,calc(100vw - 32px));max-height:70vh;overflow:auto;background:var(--bg);color:var(--ink);border:2px solid #c90f62;border-radius:12px;padding:16px;box-shadow:0 8px 30px #0005}#upd:empty{display:none}#upd ul{margin:8px 0;padding-left:20px}#upd p{margin:6px 0 12px}
+@media print{#info,#upd{display:none}}
 </style></head><body>
 <header><div><div class="row sp"><h1>Prüfungstool HBF Wirtschaft</h1><div class="row" id="konto"></div></div><p id="stat" role="status"></p><nav id="nav" aria-label="Bereiche"></nav></div></header>
-<div id="info" role="alert"></div><main id="main"></main>
+<div id="info" role="alert"></div><main id="main"></main><div id="upd" role="status"></div>
 <script>
 {
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -333,10 +335,19 @@ document.body.addEventListener('change',async e=>{if(e.target.id=='dgw'){const v
 document.body.addEventListener('submit',e=>{e.preventDefault();if(busy)return;const i=e.target.id;if(i=='pform')A.pn();if(i=='lform')A.lo();
 if(i=='dform'){const k=$('dk').value.trim(),j=$('dj').value.trim(),t=k+', '+j;if(!k||!j)return;if(DB.dg.some(d=>d.f.Title==t)){melde('Diesen Durchgang gibt es schon.');return}tun(async()=>{U.dg=await api.neu('dg',{Title:t,Klasse:k,Pruefungsjahr:j,Fassung:'2026/27',AnteilPraesentation:25});U.neu=false},'dg')}
 if(i=='kform'){try{M.cfg=schluesselLesen($('kk').value);lsSchreiben('help-m365',M.cfg);melde('');start()}catch(x){melde(x.message)}}});
+/* Updates: version.json im Netz mit der eigenen Version vergleichen. Vor dem Neuladen wird alles gespeichert. */
+const meta=n=>document.querySelector(`meta[name="${n}"]`)?.content||'';
+let spaeter='',geprueft=0;
+async function updatePruefen(){if(!meta('version')||Date.now()-geprueft<60000)return;geprueft=Date.now();try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const n=await r.json();if(!n.version||n.version==meta('version')||n.version==spaeter)return;const l=(n.neu||[]).slice(0,Math.max(0,n.neu.length-(+meta('neuigkeiten')||0)));
+$('upd').dataset.v=n.version;$('upd').innerHTML=`<b>Neue Version vom Prüfungstool</b>${l.length?`<ul>${l.map(x=>`<li>${E(x.text)}</li>`).join('')}</ul>`:''}<p id="updt">Deine Daten in SharePoint bleiben erhalten.</p><div class="row"><button class="go" data-a="uja">Jetzt aktualisieren</button><button data-a="unein">Später</button></div>`}catch{}}
+A.unein=()=>{spaeter=$('upd').dataset.v;$('upd').innerHTML=''};
+A.uja=async()=>{if(!await leeren()){$('updt').textContent='Noch nicht aktualisiert, weil sich eine Eingabe nicht speichern ließ.';return}const f=['pn','pl','lnr','dk','dj'].map($).find(x=>x?.value.trim());if(f){$('updt').textContent='Du hast noch etwas eingetippt, das nicht übernommen ist. Trage es erst ein oder lösche es.';f.focus();return}location.reload()};
+setInterval(updatePruefen,15*60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)updatePruefen()});
 const route=()=>{const h=location.hash.slice(1);view=NAV.some(n=>n[0]==h)?h:'themen'};
 addEventListener('hashchange',async()=>{await leeren();route();aufbau();draw();scrollTo(0,0)});
 setInterval(async()=>{if(!bereit||busy||document.hidden||view!='auslosung'||U.st!='zieh'||$('lnr')?.value)return;try{const a=JSON.stringify(DB.lo);await api.liste('lo');if(JSON.stringify(DB.lo)!=a&&!busy){aufbau();draw()}}catch{}},8000);
-async function start(){route();if(DEMO)return laden();if(M.cfg){try{await pcaHolen()}catch(e){melde(fehlerText(e))}}draw();if(M.konto)laden()}
+async function start(){const url=new URL(location.href),key=url.searchParams.get('teams');if(key){url.searchParams.delete('teams');history.replaceState(null,'',url.pathname+url.search+url.hash);try{M.cfg=schluesselLesen(key);lsSchreiben('help-m365',M.cfg)}catch(x){melde(x.message)}}
+route();updatePruefen();if(DEMO)return laden();if(M.cfg){try{await pcaHolen()}catch(e){melde(fehlerText(e))}}draw();if(M.konto)laden()}
 start();
 }
 
