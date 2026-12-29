@@ -1,6 +1,10 @@
 {
- "version": "d2fdb4ab21af",
+ "version": "71ff872659ac",
  "neu": [
+  {
+   "datum": "2026-12-29",
+   "text": "Wer nur HeLP Desk Beta verbunden hat, braucht den Schlüssel nicht noch einmal."
+  },
   {
    "datum": "2026-12-29",
    "text": "Neue Versionen werden im Tool gemeldet und lassen sich mit einem Klick laden."

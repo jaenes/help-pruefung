@@ -138,7 +138,7 @@ const GUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 // Anmeldebaustein (msal/) und Rückkehrseite (anmelden.html) von HeLP Desk; beim Bauen gesetzt, sonst die Adresse auf GitHub
 const LOKAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname),DESK=LOKAL?"/web-app/":"/help-editor/";
 const SCOPES = { sp: ['Sites.ReadWrite.All'], nutzer: ['User.ReadBasic.All'], ich: ['User.Read'] };
-const M = { cfg: lsLesen('help-m365', null), pca: null, laden: null, konto: null };
+const M = { cfg: lsLesen('help-m365', null) || lsLesen('beta:help-m365', null), pca: null, laden: null, konto: null };
 const b64u = s => btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const unb64u = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)));
 function pruef(s) { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(36).toUpperCase().padStart(4, '0').slice(-4); }
