@@ -1,6 +1,10 @@
 {
- "version": "4741fd9af953",
+ "version": "2b32113f2090",
  "neu": [
+  {
+   "datum": "2026-12-29",
+   "text": "Schullogo in der App und auf allen Ausdrucken."
+  },
   {
    "datum": "2026-12-29",
    "text": "Notenschlüssel angepasst: Die Note 5 beginnt jetzt bei 26 %."
