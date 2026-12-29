@@ -1,6 +1,14 @@
 {
- "version": "1081e840b805",
+ "version": "aded7f664ca0",
  "neu": [
+  {
+   "datum": "2026-12-29",
+   "text": "Themenblätter mit eigenem Blatt für Hinweise und Bestätigung, Losliste mit Unterschrift der Klassenleitung, Seitenumbrüche in Safari behoben."
+  },
+  {
+   "datum": "2026-12-29",
+   "text": "Prüflinge und Themen werden abgeglichen: Für jeden Prüfling muss es genau ein Thema geben."
+  },
   {
    "datum": "2026-12-29",
    "text": "Der Durchgang steht jetzt in den Einstellungen. Ändern können sie nur noch berechtigte Personen."
