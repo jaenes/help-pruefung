@@ -1,6 +1,14 @@
 [
  {
   "datum": "2026-12-29",
+  "text": "Der Durchgang steht jetzt in den Einstellungen. Ändern können sie nur noch berechtigte Personen."
+ },
+ {
+  "datum": "2026-12-29",
+  "text": "Ein Durchgang kann mehrere Klassen haben. Termine und Einstellungen gelten gemeinsam, ausgelost wird je Klasse."
+ },
+ {
+  "datum": "2026-12-29",
   "text": "Als Prüfer sind nur noch Mitglieder des Teams „HBF Wirtschaft Prüfungen“ wählbar."
  },
  {
