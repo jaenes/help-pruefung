@@ -9,7 +9,7 @@ Im Projekt liegt nur das Programm. Prüfungsdaten stehen ausschließlich in den 
 
 ## Anmeldung
 
-Gleicher Schlüssel, gleiche App-Registrierung und gleiche Rückkehrseite wie HeLP Desk (`/help-editor/anmelden.html`). In Entra muss nichts ergänzt werden. Wer HeLP Desk im selben Browser schon verbunden hat, braucht den Schlüssel nicht noch einmal.
+Gleicher Schlüssel, gleiche App-Registrierung und gleiche Rückkehrseite wie HeLP Desk (`/help-editor/beta/anmelden.html`, weil die Live-Fassung noch keine Anmeldung hat). In Entra muss nichts ergänzt werden. Wer HeLP Desk im selben Browser schon verbunden hat, braucht den Schlüssel nicht noch einmal.
 
 Zugriff auf die Daten hat nur, wer Mitglied der SharePoint-Seite der Prüfungen ist.
 

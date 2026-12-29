@@ -136,7 +136,7 @@ const lsLesen=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)??'null')??d}
 /* Anmeldung: gleicher Schlüssel, gleiche App-Registrierung und gleiche Rückkehrseite wie HeLP Desk und HeLP Manager */
 const GUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 // Anmeldebaustein (msal/) und Rückkehrseite (anmelden.html) von HeLP Desk; beim Bauen gesetzt, sonst die Adresse auf GitHub
-const LOKAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname),DESK=LOKAL?"/web-app/":"/help-editor/";
+const LOKAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname),DESK=LOKAL?"/web-app/":"/help-editor/beta/"; // Live-Fassung von HeLP Desk hat noch keine Anmeldung
 const SCOPES = { sp: ['Sites.ReadWrite.All'], nutzer: ['User.ReadBasic.All'], ich: ['User.Read'] };
 const M = { cfg: lsLesen('help-m365', null) || lsLesen('beta:help-m365', null), pca: null, laden: null, konto: null };
 const b64u = s => btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
