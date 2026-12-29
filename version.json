@@ -1,6 +1,10 @@
 {
- "version": "aded7f664ca0",
+ "version": "e5e41585bd0f",
  "neu": [
+  {
+   "datum": "2026-12-29",
+   "text": "Die Abgabe der Papierfassung steht jetzt unter Ausarbeitung als Liste für den Stichtag."
+  },
   {
    "datum": "2026-12-29",
    "text": "Themenblätter mit eigenem Blatt für Hinweise und Bestätigung, Losliste mit Unterschrift der Klassenleitung, Seitenumbrüche in Safari behoben."
