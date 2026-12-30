@@ -1,6 +1,10 @@
 {
- "version": "e19e9afafd18",
+ "version": "2d17720c11ce",
  "neu": [
+  {
+   "datum": "2026-12-30",
+   "text": "Gesamtübersicht: Bestandene sind grün markiert, Durchgefallene rot, auch im Ausdruck."
+  },
   {
    "datum": "2026-12-30",
    "text": "Neue Startseite: Sie zeigt dir, was für dich ansteht und was schon erledigt ist. Der Stand der Prüfungen steht jetzt auch dort."
