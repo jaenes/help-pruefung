@@ -1,6 +1,10 @@
 {
- "version": "c2869cf4b002",
+ "version": "c58f3bee4aec",
  "neu": [
+  {
+   "datum": "2026-12-30",
+   "text": "Wer die Einstellungen ändern darf, legen Berechtigte jetzt selbst fest: unter „Einstellungen“, „Rechte“. Den Block „Fachprüfer und Auslosung“ sehen nur noch sie."
+  },
   {
    "datum": "2026-12-30",
    "text": "Die Auslosung macht jetzt, wer in den Einstellungen beim Durchgang dafür angekreuzt ist, meist die Klassenleitung. Nur diese Personen sehen „Zugelassene Prüflinge“ und „Auslosung“."
