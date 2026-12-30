@@ -1,6 +1,10 @@
 {
- "version": "aa738c2eb385",
+ "version": "555943470571",
  "neu": [
+  {
+   "datum": "2026-12-30",
+   "text": "Prüflinge lassen sich jetzt aus Teams übernehmen, auch wenn noch Themen fehlen. Gezogen wird weiterhin erst, wenn jeder Prüfling genau ein Thema hat."
+  },
   {
    "datum": "2026-12-30",
    "text": "Wer die Einstellungen ändern darf, legen Berechtigte jetzt selbst fest: unter „Einstellungen“, „Rechte“. Den Block „Fachprüfer und Auslosung“ sehen nur noch sie."
