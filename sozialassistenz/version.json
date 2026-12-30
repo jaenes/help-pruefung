@@ -1,6 +1,10 @@
 {
- "version": "855375f966d1",
+ "version": "34962f5f2769",
  "neu": [
+  {
+   "datum": "2026-12-30",
+   "text": "Die Auslosung ist jetzt auch gesperrt, solange Themen unvollständig sind. Bei jedem Los steht, was noch fehlt."
+  },
   {
    "datum": "2026-12-30",
    "text": "Prüflinge lassen sich jetzt aus Teams übernehmen, auch wenn noch Themen fehlen. Gezogen wird weiterhin erst, wenn jeder Prüfling genau ein Thema hat."
