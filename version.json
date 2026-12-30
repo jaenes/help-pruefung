@@ -1,6 +1,14 @@
 {
- "version": "271ea9f217ec",
+ "version": "8c50e2636f00",
  "neu": [
+  {
+   "datum": "2026-12-30",
+   "text": "Bearbeitungsphase: Zu jedem Zwischenstand kannst du jetzt Dateien anhängen, gleich beim Eintragen oder später."
+  },
+  {
+   "datum": "2026-12-30",
+   "text": "Bearbeitungsphase: Neues Formblatt für Schüler zum Mitschreiben bei drei Beratungsgesprächen, zum Ausdrucken."
+  },
   {
    "datum": "2026-12-30",
    "text": "Beim Scrollen bleiben Prüfling, Uhr und Speicherstand oben sichtbar."
