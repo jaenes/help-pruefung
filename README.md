@@ -21,6 +21,10 @@ Gleicher Schlüssel, gleiche App-Registrierung und gleiche Rückkehrseite wie He
 
 Zugriff auf die Daten hat nur, wer Mitglied der SharePoint-Seite der Prüfungen ist.
 
+## Als App installieren
+
+Je Bildungsgang gibt es eine eigene App (`app.webmanifest`, gebaut von `bauen.py`) mit eigenen Symbolen (`app-*.png`). `id`, `scope` und `start_url` nicht mehr ändern, sonst gelten bereits installierte Apps als andere App. Offline läuft das Tool absichtlich nicht.
+
 ## Neue Version
 
 1. `Pruefungstool.html` ändern (nicht `index.html`, die wird gebaut).

@@ -1,6 +1,10 @@
 {
- "version": "37554f323a49",
+ "version": "1c288218203b",
  "neu": [
+  {
+   "datum": "2026-12-30",
+   "text": "Das Prüfungstool lässt sich jetzt als App installieren: in Chrome oder Edge auf das Installationssymbol rechts in der Adresszeile klicken."
+  },
   {
    "datum": "2026-12-30",
    "text": "Die Auslosung ist jetzt auch gesperrt, solange Themen unvollständig sind. Bei jedem Los steht, was noch fehlt."
