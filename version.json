@@ -1,6 +1,10 @@
 {
- "version": "2d17720c11ce",
+ "version": "acf6795bb1b7",
  "neu": [
+  {
+   "datum": "2026-12-30",
+   "text": "Neu in der Übersicht: Die Auswertung nach Bereichen zeigt, wo die Prüflinge stark oder schwach waren, auch nach Lernfeld, Klasse und im Vergleich zum Vorjahr."
+  },
   {
    "datum": "2026-12-30",
    "text": "Gesamtübersicht: Bestandene sind grün markiert, Durchgefallene rot, auch im Ausdruck."
