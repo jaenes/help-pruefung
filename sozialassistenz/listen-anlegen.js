@@ -86,6 +86,9 @@ for (const [n, spalten] of Object.entries(LISTEN)) {
   sag(t, da.has(t) ? 'war schon da' : 'angelegt');
 }
 
+/* Bibliothek für Dateien an Zwischenständen */
+if (!da.has('PT4_Anhaenge')) { await neuDigest(); await api('web/lists', { Title: 'PT4_Anhaenge', BaseTemplate: 101, EnableVersioning: true, OnQuickLaunch: false, Description: 'Prüfungstool HBF Sozialassistenz' }); sag('PT4_Anhaenge angelegt'); }
+
 /* 3. Startwerte, nur in leere Listen */
 const KRITERIEN = {
   Ausarbeitung: [
