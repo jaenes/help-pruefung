@@ -1,6 +1,18 @@
 {
- "version": "8621b0ac02c6",
+ "version": "271ea9f217ec",
  "neu": [
+  {
+   "datum": "2026-12-30",
+   "text": "Beim Scrollen bleiben Prüfling, Uhr und Speicherstand oben sichtbar."
+  },
+  {
+   "datum": "2026-12-30",
+   "text": "Erledigtes ist jetzt grün mit Haken. Bestätigte Punkte bleiben gut lesbar, und bei gesperrten Feldern steht der Grund."
+  },
+  {
+   "datum": "2026-12-30",
+   "text": "Der Kopf ist flacher, das Schullogo steht frei auf Weiß."
+  },
   {
    "datum": "2026-12-29",
    "text": "Losliste: füllt jetzt erst ein Blatt, bevor ein zweites beginnt. Das Lernfeld hat eine eigene Spalte."
